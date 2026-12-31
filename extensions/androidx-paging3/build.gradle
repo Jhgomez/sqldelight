@@ -68,8 +68,15 @@ kotlin {
         api projects.runtime
         api libs.androidx.paging.common
         implementation libs.kotlinx.coroutines.core
+        implementation project(":extensions:async-extensions")
       }
     }
+    nonWebMain {
+      dependsOn(commonMain)
+    }
+    jvmMain.dependsOn(nonWebMain)
+    androidMain.dependsOn(nonWebMain)
+    nativeMain.dependsOn(nonWebMain)
     commonTest {
       dependencies {
         implementation libs.kotlin.test
